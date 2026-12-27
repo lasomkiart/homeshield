@@ -94,9 +94,10 @@ url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/domains/native
 enabled = true
 
 # --- 6. Anti-Bypass (DoH / VPN / Proxy) ---
+# Disabled by default to prevent Chrome/Edge Secure DNS (DoH) timeout slowdowns
 [[feeds]]
 name = "HaGeZi DoH/VPN/TOR/Proxy Bypass"
 category = "anti_bypass"
 format = "domains"
 url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/wildcard/doh-vpn-proxy-bypass-onlydomains.txt"
-enabled = true
+enabled = false
