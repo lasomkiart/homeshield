@@ -43,7 +43,9 @@ chmod 644 "$RAM_HOSTS"
 EOF
 chmod +x "$HS_DIR/start.sh"
 
-# 2. Create firewall anti-bypass script (IPv4 redirect port 53 + IPv6 reject 53/853)
+# 2. Create firewall anti-bypass script (IPv4 redirect port 53 -> router dnsmasq)
+# Note: Do NOT block IPv6 port 53/853 in FORWARD when ISP IPv6 DNS is advertised,
+# otherwise Windows/clients wait for IPv6 DNS timeouts on every page load.
 cat <<'EOF' > "$HS_DIR/firewall-rules.sh"
 #!/bin/sh
 LAN_IFACE="br0"
@@ -54,15 +56,6 @@ for proto in udp tcp; do
     iptables -t nat -C PREROUTING -i "$LAN_IFACE" -p "$proto" --dport 53 -j REDIRECT --to-ports 53 2>/dev/null || \
         iptables -t nat -A PREROUTING -i "$LAN_IFACE" -p "$proto" --dport 53 -j REDIRECT --to-ports 53
 done
-
-if command -v ip6tables >/dev/null 2>&1; then
-    for port in 53 853; do
-        for proto in udp tcp; do
-            ip6tables -C FORWARD -i "$LAN_IFACE" -p "$proto" --dport "$port" -j REJECT 2>/dev/null || \
-                ip6tables -I FORWARD -i "$LAN_IFACE" -p "$proto" --dport "$port" -j REJECT
-        done
-    done
-fi
 EOF
 chmod +x "$HS_DIR/firewall-rules.sh"
 
@@ -135,10 +128,8 @@ if [ "$NEW_COUNT" -lt 10000 ]; then
     exit 1
 fi
 
-# Zero-Flash-Wear: skip writing to /jffs if SHA-256 is unchanged
-NEW_HASH=$(sha256sum "$TMP_GZ" | awk '{print $1}')
-OLD_HASH=$(sha256sum "$HOSTS_GZ" 2>/dev/null | awk '{print $1}' || echo "")
-if [ "$NEW_HASH" = "$OLD_HASH" ]; then
+# Zero-Flash-Wear: skip writing to /jffs if downloaded file is identical
+if [ -s "$HOSTS_GZ" ] && cmp -s "$TMP_GZ" "$HOSTS_GZ" 2>/dev/null; then
     rm -f "$TMP_GZ"
     exit 0
 fi
