@@ -1,0 +1,42 @@
+# HomeShield Whitelist
+# Domains listed here (and their exact matches) will NEVER be sinkholed.
+# Lines starting with # are comments.
+
+# Localhost & system essentials
+localhost
+localhost.localdomain
+
+# Connectivity checks (Android, iOS, Windows)
+connectivitycheck.gstatic.com
+clients3.google.com
+captive.apple.com
+www.msftconnecttest.com
+msftconnecttest.com
+
+# GitHub & CDN (required for autonomous updates)
+github.com
+raw.githubusercontent.com
+cdn.jsdelivr.net
+
+# Thai Banking & Government Essentials
+scb.co.th
+kasikornbank.com
+bangkokbank.com
+krungthai.com
+krungsri.com
+ttbbank.com
+gsb.or.th
+rd.go.th
+
+# Thai ISP & IPTV Services
+ais.co.th
+true.th
+trueid.net
+3bb.co.th
+ntplc.co.th
+
+# Social & Messaging (prevent accidental full-site block)
+facebook.com
+fb.com
+fbcdn.net
+fbsbx.com

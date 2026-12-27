@@ -1,0 +1,102 @@
+# HomeShield Threat Intelligence Feeds Configuration
+# Supported formats: "hosts", "domains", "adblock"
+
+[settings]
+sinkhole_ipv4 = "0.0.0.0"
+sinkhole_ipv6 = "::"
+# Canary domains injected automatically to prevent browser DoH / Private Relay bypass
+canary_domains = [
+  "use-application-dns.net",
+  "mask.icloud.com",
+  "mask-h2.icloud.com",
+]
+
+# --- 1. Ads & Trackers ---
+[[feeds]]
+name = "HaGeZi Multi NORMAL"
+category = "ads"
+format = "domains"
+url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/domains/multi.txt"
+enabled = true
+
+[[feeds]]
+name = "HaGeZi Popup Ads"
+category = "ads"
+format = "domains"
+url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/wildcard/popupads-onlydomains.txt"
+enabled = true
+
+# --- 2. Scams, Phishing & Threat Intelligence ---
+[[feeds]]
+name = "HaGeZi Fake Domains"
+category = "scam"
+format = "domains"
+url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/wildcard/fake-onlydomains.txt"
+enabled = true
+
+[[feeds]]
+name = "HaGeZi Threat Intelligence (TIF Mini)"
+category = "scam"
+format = "domains"
+url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/wildcard/tif.mini-onlydomains.txt"
+enabled = true
+
+# --- 3. Thailand & SEA Regional ---
+[[feeds]]
+name = "hostsVN (SEA Ads & Gambling)"
+category = "regional_th_sea"
+format = "hosts"
+url = "https://raw.githubusercontent.com/bigdargon/hostsVN/master/hosts"
+enabled = true
+
+[[feeds]]
+name = "Thai Adblock List"
+category = "regional_th_sea"
+format = "adblock"
+url = "https://raw.githubusercontent.com/PhyschicWinter9/thai-adblock-list/main/thai-adblock-list.txt"
+enabled = true
+
+# --- 4. Gambling ---
+[[feeds]]
+name = "HaGeZi Gambling Medium"
+category = "gambling"
+format = "domains"
+url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/wildcard/gambling.medium-onlydomains.txt"
+enabled = true
+
+# --- 5. Smart TV, Mobile & IoT Telemetry ---
+[[feeds]]
+name = "HaGeZi Native Samsung"
+category = "iot_telemetry"
+format = "domains"
+url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/domains/native.samsung.txt"
+enabled = true
+
+[[feeds]]
+name = "HaGeZi Native LG webOS"
+category = "iot_telemetry"
+format = "domains"
+url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/domains/native.lgwebos.txt"
+enabled = true
+
+[[feeds]]
+name = "HaGeZi Native Xiaomi"
+category = "iot_telemetry"
+format = "domains"
+url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/domains/native.xiaomi.txt"
+enabled = true
+
+[[feeds]]
+name = "HaGeZi Native Windows & Office"
+category = "pc_telemetry"
+format = "domains"
+url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/domains/native.winoffice.txt"
+enabled = true
+
+# --- 6. Anti-Bypass (DoH / VPN / Proxy) ---
+[[feeds]]
+name = "HaGeZi DoH/VPN/TOR/Proxy Bypass"
+category = "anti_bypass"
+format = "domains"
+url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/wildcard/doh-vpn-proxy-bypass-onlydomains.txt"
+enabled = true

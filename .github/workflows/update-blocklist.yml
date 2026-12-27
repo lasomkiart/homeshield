@@ -1,0 +1,51 @@
+name: Daily Blocklist Update (Tier 0 CDN)
+
+on:
+  schedule:
+    # Daily at 23:00 UTC (06:00 ICT Bangkok)
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Threat Intelligence Aggregator
+        run: cargo build --release --manifest-path rust/Cargo.toml -p homeshield-aggregator
+
+      - name: Aggregate Feeds and Generate hosts.txt
+        run: |
+          mkdir -p dist
+          ./rust/target/release/homeshield-aggregator \
+            --feeds config/feeds.toml \
+            --whitelist config/whitelist.txt \
+            --output dist/hosts.txt \
+            --meta dist/meta.json
+          gzip -k -9 dist/hosts.txt
+
+      - name: Upload GitHub Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages CDN
+        id: deployment
+        uses: actions/deploy-pages@v4

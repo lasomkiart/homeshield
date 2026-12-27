@@ -1,0 +1,16 @@
+# Build artifacts
+/rust/target/
+/dist/
+*.exe
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
