@@ -299,7 +299,7 @@ class RouterControlApp:
                 self.root.after(0, lambda: self._after_update(False, err))
                 return
 
-            ok, out = run_ssh("sh /jffs/homeshield/start.sh && killall -HUP dnsmasq", timeout=30)
+            ok, out = run_ssh("sh /jffs/homeshield/start.sh && service restart_dnsmasq", timeout=30)
             summary = (res.stdout.strip().splitlines() or ["Updated"])[-1]
             self.root.after(0, lambda: self._after_update(ok, summary if ok else out))
 
