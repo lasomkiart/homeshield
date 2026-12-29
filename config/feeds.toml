@@ -11,12 +11,12 @@ canary_domains = [
   "mask-h2.icloud.com",
 ]
 
-# --- 1. Ads & Trackers ---
+# --- 1. Ads & Trackers (Router-Optimized: Light instead of Heavy Multi to keep dnsmasq fast) ---
 [[feeds]]
-name = "HaGeZi Multi NORMAL"
+name = "HaGeZi Multi LIGHT"
 category = "ads"
 format = "domains"
-url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/domains/multi.txt"
+url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/domains/light.txt"
 enabled = true
 
 [[feeds]]
@@ -24,7 +24,7 @@ name = "HaGeZi Popup Ads"
 category = "ads"
 format = "domains"
 url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/wildcard/popupads-onlydomains.txt"
-enabled = true
+enabled = false
 
 # --- 2. Scams, Phishing & Threat Intelligence ---
 [[feeds]]
@@ -39,7 +39,7 @@ name = "HaGeZi Threat Intelligence (TIF Mini)"
 category = "scam"
 format = "domains"
 url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/wildcard/tif.mini-onlydomains.txt"
-enabled = true
+enabled = false
 
 # --- 3. Thailand & SEA Regional ---
 [[feeds]]
@@ -58,10 +58,10 @@ enabled = true
 
 # --- 4. Gambling ---
 [[feeds]]
-name = "HaGeZi Gambling Medium"
+name = "HaGeZi Gambling Mini"
 category = "gambling"
 format = "domains"
-url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/wildcard/gambling.medium-onlydomains.txt"
+url = "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/wildcard/gambling.mini-onlydomains.txt"
 enabled = true
 
 # --- 5. Smart TV, Mobile & IoT Telemetry ---

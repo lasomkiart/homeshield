@@ -187,7 +187,6 @@ class RouterControlApp:
         def worker() -> None:
             cmd = (
                 "if [ -f /jffs/homeshield/homeshield.paused ]; then echo STATE:PAUSED; else echo STATE:ACTIVE; fi; "
-                "if [ ! -f /jffs/homeshield/homeshield.paused ] && [ ! -s /tmp/homeshield/hosts.txt ]; then sh /jffs/homeshield/start.sh >/dev/null 2>&1; killall -HUP dnsmasq 2>/dev/null || true; fi; "
                 "if [ -f /jffs/homeshield/homeshield.paused ]; then echo 0; else cat /jffs/homeshield/hosts.count 2>/dev/null || echo 0; fi; "
                 "df -h /jffs | tail -n 1"
             )

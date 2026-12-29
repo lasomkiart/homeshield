@@ -81,7 +81,8 @@ chmod +x "$HS_DIR/toggle.sh"
 
 # 4. Configure dnsmasq via Merlin /jffs/configs/dnsmasq.conf.add + /jffs/scripts/dnsmasq.postconf
 cat <<'EOF' > /jffs/configs/dnsmasq.conf.add
-# HomeShield DNS Sinkhole (RAM-backed)
+# HomeShield DNS Sinkhole (RAM-backed, tuned cache-size)
+cache-size=4096
 addn-hosts=/tmp/homeshield/hosts.txt
 EOF
 
